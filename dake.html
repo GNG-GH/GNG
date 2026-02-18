@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>General News Global (GNG)</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    color:#222;
+    transition:0.3s;
+}
+
+.dark{
+    background:#121212;
+    color:white;
+}
+
+/* NAVBAR */
+.navbar{
+    position:sticky;
+    top:0;
+    background:#111;
+    color:white;
+    padding:15px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+}
+
+.logo{
+    font-weight:700;
+    font-size:20px;
+    color:#ff3c00;
+}
+
+.nav-links{
+    display:flex;
+    gap:15px;
+}
+
+.nav-links button{
+    background:none;
+    border:none;
+    color:white;
+    cursor:pointer;
+    font-weight:500;
+}
+
+.nav-links button:hover{
+    color:#ff3c00;
+}
+
+.search input{
+    padding:6px;
+    border-radius:5px;
+    border:none;
+}
+
+.dark-btn{
+    background:#ff3c00;
+    border:none;
+    padding:6px 10px;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+/* Breaking News */
+.ticker{
+    background:#ff3c00;
+    color:white;
+    padding:8px;
+    overflow:hidden;
+    white-space:nowrap;
+}
+
+.ticker span{
+    display:inline-block;
+    padding-left:100%;
+    animation:scroll 15s linear infinite;
+}
+
+@keyframes scroll{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-100%);}
+}
+
+/* Layout */
+.container{
+    padding:30px 5%;
+}
+
+.news-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+}
+
+.dark .card{
+    background:#1e1e1e;
+}
+
+.card img{
+    width:100%;
+    height:160px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+.card h3{
+    margin:10px 0;
+}
+
+/* Article Page */
+.article{
+    display:none;
+}
+
+.article img{
+    width:100%;
+    border-radius:10px;
+    margin:15px 0;
+}
+
+.ad{
+    background:#ddd;
+    padding:20px;
+    text-align:center;
+    margin:20px 0;
+    border-radius:8px;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    background:#111;
+    color:white;
+    margin-top:40px;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .nav-links{
+        display:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">GNG - General News Global</div>
+
+    <div class="nav-links">
+        <button onclick="filterNews('all')">Home</button>
+        <button onclick="filterNews('politics')">Politics</button>
+        <button onclick="filterNews('sport')">Sport</button>
+        <button onclick="filterNews('entertainment')">Entertainment</button>
+        <button onclick="filterNews('business')">Business</button>
+        <button onclick="filterNews('technology')">Technology</button>
+        <button onclick="filterNews('world')">World</button>
+    </div>
+
+    <div>
+        <span class="search">
+            <input type="text" id="searchInput" placeholder="Search..." onkeyup="searchNews()">
+        </span>
+        <button class="dark-btn" onclick="toggleDark()">Dark</button>
+    </div>
+</div>
+
+<div class="ticker">
+    <span>Breaking: Global economic talks continue | Technology summit 2026 begins | Major sports finals this weekend | Elections updates worldwide</span>
+</div>
+
+<div class="container">
+
+<div id="newsContainer" class="news-grid"></div>
+
+<div id="articlePage" class="article"></div>
+
+</div>
+
+<script>
+
+const newsData = [
+{
+title:"Government Announces New Economic Policy",
+category:"politics",
+image:"https://picsum.photos/500/300?1",
+content:"Government Announces New Economic Policy to Revitalize Ghana’s Economy <p><p>Leaders today announced a new economic reform policy aimed at improving national growth...<p><p>Accra, Ghana — February 18, 2026 — The Government of Ghana has unveiled a bold and comprehensive economic policy aimed at stabilizing the nation’s economy, boosting growth, and creating jobs for Ghanaians. The new direction follows a series of strategic fiscal and structural reforms presented by the Ministry of Finance and approved by Cabinet and Parliament.<p><p>At the heart of the policy is a renewed focus on fiscal discipline, economic transformation, and support for productive sectors, as outlined during recent government statements and budget presentations. Key elements of the plan are designed to restore confidence in the economy, expand industrial output, and improve living standards across the country.<p><p>Major Policy Measures<p><p>One of the earliest moves under the new strategy was the abolition of the Covid‑19 Health Recovery Levy and a restructure of the value‑added tax (VAT) system. According to official government sources, this initiative is expected to return about GHS 5.7 billion to households and businesses in 2026, reducing the cost of doing business and stimulating domestic demand. <p><p>The Guardian Nigeria<p><p>The Government has also settled GH¢10 billion in interest payments under the Domestic Debt Exchange Programme (DDEP), strengthening fiscal credibility and signalling improved solvency to local and international investors. This timely payment is viewed as a positive step toward sustained financial stability. <p><p>CitiNewsroom.com<p><p>In addition to these fiscal adjustments, the Cabinet has approved policies aimed at boosting export‑led growth. Notably, two new cashew processing factories will be established in the Bono and Bono East regions. These factories are expected to stimulate agro‑industrial development and create jobs in rural areas. <p>CitiNewsroom.com<p><p>Targeted Growth and Job Creation<p><p>Earlier economic planning documents highlighted plans for significant job creation, including up to 800,000 new jobs across various sectors in 2026. This initiative reflects a broader effort to tackle unemployment — especially among young people and graduates — while encouraging private sector participation. <p>CitiNewsroom.com<p>The Government is also positioning strategic policies to reduce import dependency and accelerate local production in key agricultural markets. For example, a proposed national oil palm sector development policy seeks to harness the potential of palm oil production, attract investments, and further enhance food security. <p>The Business & Financial Times<p>Vision for Expansion and Resilience<p>Beyond fiscal measures, the Government’s economic agenda includes structural reforms aimed at strengthening domestic industries, improving governance, and enhancing services. These reforms are expected to support Ghana’s competitiveness in regional and global markets.<p>Economists suggest that the combination of fiscal consolidation, industry‑focused policies, and job‑creation projects could contribute to more sustained economic growth. With an expected economic expansion and moderate inflationary pressures, Ghana hopes to build resilience against future shocks.<p>What’s Next<p>With Parliament’s approval of the 2026 budget and ongoing implementation of these policies, the Government will continue to engage stakeholders — including businesses, labour groups, and civil society — to refine and execute its economic strategy. How these reforms translate into tangible improvements in everyday life will be closely watched by Ghanaians and international partners alike."
+},
+{
+title:"Championship Final Ends in Dramatic Victory",
+category:"sport",
+image:"https://picsum.photos/500/300?2",
+content:"The championship final delivered excitement as fans witnessed a historic performance...Championship Finals End in DramaticBy Sports Desk | <p>General News Global(GNG)<p>February 18, 2026 In one of the most thrilling championship clashes in recent memory, Manchester City secured a dramatic 3– 2 victory over Real Madrid, sealing the title in breathtaking fashion before a packed global audience.The final lived up to its billing from the very first whistle.<p>Real Madrid struck first in the opening half, with Vinícius Júnior finishing clinically after a swift counterattack that caught the City defense off guard.The early goal intensified the pace of the game, as Manchester City responded with aggressive pressing and quick ball movement.<p>Their persistence paid off when Erling Haaland rose highest to head in an equalizer from a perfectly delivered corner kick, sending City supporters into celebration before halftime.<p>The second half brought even greater intensity.Jude Bellingham restored Madrid’ s advantage with a composed finish inside the box, appearing to swing momentum back in favor of the Spanish giants.<p>However, City refused to back down.Midfield maestro Kevin De Bruyne leveled the score once again with a powerful long - range strike that left the goalkeeper rooted to the spot.With the score tied 2– 2 and the clock entering stoppage time, tension filled the stadium.<p>Just moments before the final whistle, Haaland capitalized on a defensive error, calmly slotting the ball into the bottom corner to complete his brace and secure the championship in dramatic fashion.The final whistle triggered emotional celebrations from Manchester City players and fans,while Real Madrid’ s squad was left devastated after a fiercely competitive contest.<p>Speaking after the match, City’ s manager praised his team’ s resilience and determination.“We never stopped believing.This team fights until the very last second.”Football analysts have already described the encounter as one of the greatest finals in recent history— a night defined by skill, passion, and unforgettable late - game heroics."
+},
+{
+title:"Top Music Star Releases New Album",
+category:"entertainment",
+image:"https://picsum.photos/500/300?3",
+content:"Top Music Star Releases Highly Anticipated New Album.<p> The global entertainment industry reacts as the artist drops a surprise album...<p>The global music scene is buzzing with excitement as award-winning superstar Burna Boy officially releases his brand-new studio album, sending fans into a frenzy across streaming platforms worldwide.<p>The project, titled Eclipse of Greatness, dropped at midnight and features a powerful blend of Afrobeats, hip-hop, and soulful melodies that showcase Burna Boy’s growth as both an artist and storyteller. Within hours of its release, the album climbed charts across Africa, Europe, and North America, proving once again why the Grammy-winning artist remains one of the most influential voices in modern music.<p>A Star-Studded Project<p>The album includes collaborations with international heavyweights such as Drake, Tems, and J. Cole, blending global sounds with African rhythms. Each track tells a story of ambition, struggle, success, and reflection — themes that have defined Burna Boy’s journey to stardom.<p>Music critics have already praised the production quality, lyrical depth, and creative direction of the album. Industry analysts predict the project could break multiple streaming records in its first week.<p>Fans React Worldwide<p>Social media platforms were flooded with reactions shortly after the release. Hashtags related to the album began trending in countries including Nigeria, Ghana, the United Kingdom, and the United States. Fans described the album as “powerful,” “inspiring,” and “worth the wait.”<p>What’s Next?<p>Sources close to the artist suggest a global tour announcement could follow in the coming weeks. If confirmed, the tour is expected to cover major cities across Africa, Europe, and North America.<p>With this latest release, Burna Boy continues to solidify his place as a global music icon, pushing African music further onto the world stage.<p>Stay tuned for more updates on upcoming tour dates, chart performances, and exclusive interviews."
+},
+{
+title:"Stock Markets See Major Growth",
+category:"business",
+image:"https://picsum.photos/500/300?4",
+content:"Investors celebrate as markets show positive signals in multiple sectors...<p>The stock market recorded significant gains this week as major indices climbed to new highs, driven by strong corporate earnings and renewed investor confidence. Market analysts say the rally reflects improving economic conditions and positive business performance across several key sectors.<p><p>Leading the surge was the <b>S&P 500<b>, which rose sharply following better-than-expected quarterly results from top companies. The <b>Dow Jones Industrial Average<b> and the <b>Nasdaq Composite<b> also posted notable gains, fueled largely by strong performances in the technology and financial sectors.<p>Investors reacted positively to reports showing steady economic growth, moderate inflation levels, and improved consumer spending. Analysts believe that the combination of stable interest rates and solid corporate earnings has created a favorable environment for stocks to thrive.\<p>Technology companies led the rally, with several major firms announcing expansion plans and innovative product launches. Financial institutions also benefited from increased trading activity and improved lending conditions, further boosting overall market performance.<p>Market experts caution, however, that while the current growth trend is encouraging, investors should remain mindful of global economic uncertainties, including geopolitical tensions and potential policy changes that could impact market stability.<p>Despite these risks, many analysts predict continued momentum in the coming months if economic indicators remain strong. As the market advances, investors are advised to diversify their portfolios and stay informed about emerging trends.<p>The recent surge marks one of the most significant upward movements this quarter, reinforcing confidence that the market remains resilient and poised for further expansion."
+},
+{
+title:"New Smartphone Technology Revealed",
+category:"technology",
+image:"https://picsum.photos/500/300?5",
+content:"Tech companies introduce next generation devices with AI-powered features..."
+},
+{
+title:"World Leaders Meet for Global Summit",
+category:"world",
+image:"https://picsum.photos/500/300?6",
+content:"International leaders gather to discuss climate, trade and diplomacy..."
+}
+];
+
+function displayNews(data){
+    const container=document.getElementById("newsContainer");
+    container.innerHTML="";
+    data.forEach((item,index)=>{
+        container.innerHTML+=`
+        <div class="card" onclick="openArticle(${index})">
+            <img src="${item.image}">
+            <h3>${item.title}</h3>
+            <p>${item.category.toUpperCase()}</p>
+        </div>
+        `;
+    });
+}
+
+function filterNews(category){
+    document.getElementById("articlePage").style.display="none";
+    document.getElementById("newsContainer").style.display="grid";
+
+    if(category==="all"){
+        displayNews(newsData);
+    }else{
+        const filtered=newsData.filter(n=>n.category===category);
+        displayNews(filtered);
+    }
+}
+
+function searchNews(){
+    const value=document.getElementById("searchInput").value.toLowerCase();
+    const filtered=newsData.filter(n=>n.title.toLowerCase().includes(value));
+    displayNews(filtered);
+}
+
+function openArticle(index){
+    const news=newsData[index];
+    document.getElementById("newsContainer").style.display="none";
+    const article=document.getElementById("articlePage");
+    article.style.display="block";
+    article.innerHTML=`
+        <h2>${news.title}</h2>
+        <img src="${news.image}">
+        <p>${news.content}</p>
+        <div class="ad">Advertisement Space</div>
+        <button onclick="filterNews('all')">Back to Home</button>
+    `;
+}
+
+function toggleDark(){
+    document.body.classList.toggle("dark");
+}
+
+displayNews(newsData);
+
+</script>
+<!-- WhatsApp Floating Button for GNG -->
+<a href="https://wa.me/233534660385?text=Hello%20GNG%20I%20am%20interested%20in%20your%20news"
+   target="_blank"
+   class="gng-whatsapp">
+   
+   <img src="https://img.icons8.com/ios-filled/50/ffffff/whatsapp.png" alt="WhatsApp">
+   <span>Chat GNG</span>
+</a>
+
+<style>
+.gng-whatsapp {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: 50px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    text-decoration: none;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.gng-whatsapp img {
+    width: 22px;
+    height: 22px;
+}
+
+.gng-whatsapp:hover {
+    background: #25D366;
+    transform: scale(1.08);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+</style>
+<style>
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+}
+
+/* Section Styling */
+.section {
+  padding: 40px 20px;
+}
+
+.section-title {
+  font-size: 22px;
+  margin-bottom: 20px;
+  border-left: 5px solid red;
+  padding-left: 10px;
+}
+
+/* News Grid */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.tag {
+  display: inline-block;
+  background: red;
+  color: white;
+  padding: 4px 8px;
+  font-size: 12px;
+  margin-top: 10px;
+  border-radius: 4px;
+}
+
+/* Market Table */
+.market-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.market-table th, .market-table td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: center;
+}
+
+.market-table th {
+  background: black;
+  color: white;
+}
+
+/* Football Section */
+.football-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.match-card {
+  background: #111;
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.match-card:hover {
+  background: #222;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- GHANA LOCAL NEWS SPOTLIGHT -->
+<section class="section">
+  <h2 class="section-title">🇬🇭 Ghana Local News Spotlight</h2>
+  <div class="news-grid">
+    <div class="card">
+      <h3>Accra Road Rehabilitation Project Begins</h3>
+      <p>Major roads in Accra scheduled for improvement next month.</p>
+      <span class="tag">Local</span>
+    </div>
+
+    <div class="card">
+      <h3>Kumasi Traders Speak on New Policy</h3>
+      <p>Market leaders share views on new government reforms.</p>
+      <span class="tag">Business</span>
+    </div>
+
+    <div class="card">
+      <h3>Takoradi Port Expansion Boosts Trade</h3>
+      <p>Port expansion expected to improve exports nationwide.</p>
+      <span class="tag">Development</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET PRICES SECTION -->
+<section class="section">
+  <h2 class="section-title">💰 Ghana Market Prices Today</h2>
+  <table class="market-table">
+    <tr>
+      <th>Item</th>
+      <th>Price (GHS)</th>
+    </tr>
+    <tr>
+      <td>Petrol (Per Litre)</td>
+      <td>₵14.20</td>
+    </tr>
+    <tr>
+      <td>Diesel (Per Litre)</td>
+      <td>₵15.10</td>
+    </tr>
+    <tr>
+      <td>Dollar Rate (USD)</td>
+      <td>₵12.50</td>
+    </tr>
+    <tr>
+      <td>Bag of Cement</td>
+      <td>₵95.00</td>
+    </tr>
+  </table>
+</section>
+
+<!-- TELECOM SERVICE UPDATES -->
+<section class="section">
+  <h2 class="section-title">📱 Telecom Service Updates</h2>
+  <div class="news-grid">
+    <div class="card">
+      <h3>MTN Announces Maintenance</h3>
+      <p>Scheduled maintenance from 12AM – 3AM nationwide.</p>
+    </div>
+
+    <div class="card">
+      <h3>Telecel Expands 4G Coverage</h3>
+      <p>Improved network access in selected rural areas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTBALL UPDATES -->
+<section class="section">
+  <h2 class="section-title">⚽ Football Updates (GPL & Europe)</h2>
+  <div class="football-grid">
+    <div class="match-card">
+      <h4>GPL: Hearts of Oak vs Asante Kotoko</h4>
+      <p>Accra Sports Stadium</p>
+    </div>
+
+    <div class="match-card">
+      <h4>EPL: Manchester City vs Arsenal</h4>
+      <p>Saturday 5:30PM</p>
+    </div>
+
+    <div class="match-card">
+      <h4>La Liga: Real Madrid vs Barcelona</h4>
+      <p>Sunday 8:00PM</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+    General News Global (GNG) | Founded by Dake Horlali<p>GNG copyright@2026</p>
+</footer>
+</body>
+</html>
